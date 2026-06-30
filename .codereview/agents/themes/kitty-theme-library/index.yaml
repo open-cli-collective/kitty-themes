@@ -1,0 +1,18 @@
+name: kitty-theme-library
+description: Reviews kitty theme library integrity, previews, validation, and release flows.
+model_tier: small
+effort: low
+file_globs:
+  - "themes/**/*.conf"
+  - "previews/**"
+  - "scripts/**"
+  - ".tools/**"
+  - ".github/workflows/**"
+  - "README*"
+  - "CLAUDE*"
+  - "*changelog*"
+  - "*version*"
+  - ".codereview/**"
+applies_when:
+  - The diff changes kitty theme definitions, preview assets or generation, validation or release automation, repo-visible documentation or versioning, or codereview rules that affect theme-library integrity.
+needs_full_file_content: false
