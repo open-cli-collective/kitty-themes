@@ -4,10 +4,12 @@ on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
 
 jobs:
   validate-themes:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     name: Validate Themes
     runs-on: ubuntu-latest
 
